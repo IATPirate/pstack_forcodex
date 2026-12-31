@@ -1,6 +1,6 @@
 ---
 name: empirical-research
-description: "Use for $empirical-research or $empirical-research when deciding whether to adopt an idea through a reproducible experiment against a baseline."
+description: "Use for /empirical-research or $empirical-research when deciding whether to adopt an idea through a reproducible experiment against a baseline."
 ---
 
 # Empirical research

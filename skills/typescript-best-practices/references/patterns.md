@@ -30,10 +30,8 @@ Match the `readonly __brand: 'X'` shape. Don't invent a new convention.
 Model variants with a literal discriminant. Every variant shares the field name and each variant's value is unique, so impossible combos can't be represented.
 
 ```ts
-// Don't. Boolean + optionals lets contradictory states exist.
 type DiffState = { loading: boolean; diff?: GitDiff; error?: string };
 
-// Do. Only valid states exist.
 type DiffState =
   | { kind: "loading" }
   | { kind: "ready"; diff: GitDiff }
@@ -51,13 +49,11 @@ Non-empty, via a variadic tuple:
 ```ts
 type NonEmpty<T> = [T, ...T[]];
 
-// Don't: T[] plus a length check every caller must repeat
 function pickWinner(entries: string[]): string {
   if (entries.length === 0) throw new Error("no entries");
   return entries[Math.floor(Math.random() * entries.length)];
 }
 
-// Do: an empty value of the type can't exist
 function pickWinner(entries: NonEmpty<string>): string {
   return entries[Math.floor(Math.random() * entries.length)];
 }
@@ -78,10 +74,8 @@ type Pairs<T> = [T, T][];
 A time range, as start plus duration:
 
 ```ts
-// Don't: a comment holds the invariant
 type TimeRange = { start: Date; end: Date }; // start <= end
 
-// Do: a negative range can't be written; derive end when needed
 type TimeRange = { start: Date; durationMs: number };
 ```
 
@@ -98,12 +92,10 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0); // [] is 0, fine
 Strengthen when the loose type forces a lie at a use site. The tells are `!`, `arr[0] as T`, and a "should never happen" throw:
 
 ```ts
-// Don't: partiality smuggled past the compiler
 function newestSession(sessions: Session[]): Session {
   return sessions.at(0)!;
 }
 
-// Do: strengthen the input; the assertion disappears
 function newestSession(sessions: NonEmpty<Session>): Session {
   return sessions[0];
 }
@@ -116,15 +108,12 @@ Weakening the result to `Session | undefined` is the other total signature.
 External data is always `unknown`. Narrow before use.
 
 ```ts
-// Don't
 function handle(input: any) {
   return input.foo.bar;
 }
 
-// Do
 function handle(input: unknown) {
   if (typeof input === "object" && input !== null && "foo" in input) {
-    // narrowed; compiler verifies access
   }
 }
 ```
@@ -159,15 +148,12 @@ Every `as` is a potential runtime crash. Cast only after the type system has ver
 ```ts
 import { z } from "zod";
 
-// Don't
 const user = data as User;
 
-// Don't
 function isUser(data: unknown): data is User {
   return typeof data === "object" && data !== null && "id" in data;
 }
 
-// Do
 const userSchema = z.object({ id: z.string(), name: z.string() });
 type User = z.infer<typeof userSchema>;
 
@@ -225,7 +211,6 @@ Prefer discriminant narrowing when possible.
 In default arms, assign the discriminant to a `never`-typed local.
 
 ```ts
-// Value-returning switch
 function area(s: Shape): number {
   switch (s.kind) {
     case "circle":
@@ -239,7 +224,6 @@ function area(s: Shape): number {
   }
 }
 
-// Void switch
 function handle(s: Shape): void {
   switch (s.kind) {
     case "circle":
@@ -263,12 +247,9 @@ Return-style in value-returning switches, void-style in statement switches.
 `satisfies` validates without widening literal types.
 
 ```ts
-// Don't. Widens, loses literal types.
 const config = { theme: "dark", cols: 3 } as Config;
 
-// Do. Validates AND preserves literal types.
 const config = { theme: "dark", cols: 3 } satisfies Config;
-// config.theme is "dark" (literal), not string
 ```
 
 ## Boundary validation
@@ -284,7 +265,6 @@ Validate once where data crosses in. Trust types inside. See the **boundary-disc
 When a `.proto`, OpenAPI spec, GraphQL schema, or database migration already defines a shape, derive from the generated types instead of duplicating them.
 
 ```ts
-// Don't. Duplicate shape, drifts when the schema changes.
 type CheckSummary = {
   totalCount: number;
   checks: { name: string; status: string }[];
@@ -293,7 +273,6 @@ function renderChecks(s: CheckSummary) {
   /* ... */
 }
 
-// Do. Derive from the generated schema type.
 import type { ChecksMessage } from "<generated module>";
 function renderChecks(s: Pick<ChecksMessage, "totalCount" | "checks">) {
   /* ... */
@@ -305,7 +284,6 @@ Reach for `Pick`, `Omit`, `Parameters`, `ReturnType`, `Awaited`, `typeof` before
 ## Object args
 
 ```ts
-// Don't. Swap two args, still compiles.
 openFile(uri, {
   startLineNumber: 10,
   startColumn: 1,
@@ -313,7 +291,6 @@ openFile(uri, {
   endColumn: 1,
 });
 
-// Do. Order-independent, self-documenting.
 openFile({
   uri,
   selection: {

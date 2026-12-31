@@ -1,0 +1,22 @@
+name: Validate pstack
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --ignore-scripts --no-save @babel/parser@7.29.21
+      - run: scripts/validate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pstack-chatgpt
+          path: dist/pstack-chatgpt.zip

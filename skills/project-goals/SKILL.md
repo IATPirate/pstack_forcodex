@@ -1,6 +1,6 @@
 ---
 name: project-goals
-description: "Use for $project-goals or $project-goals to define measurable success for a project and its subsystems, including baselines, targets and guardrails."
+description: "Use for /project-goals or $project-goals to define measurable success for a project and its subsystems, including baselines, targets and guardrails."
 ---
 
 # Project goals

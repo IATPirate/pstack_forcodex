@@ -1,6 +1,6 @@
 ---
 name: entropy-research
-description: "Use for $entropy-research, $entropy-research or explicit maximum-entropy exploration. Build five radically different throwaway prototypes behind one switcher after excluding ten common designs."
+description: "Use for /entropy-research, $entropy-research or explicit maximum-entropy exploration. Build five radically different throwaway prototypes behind one switcher after excluding ten common designs."
 ---
 
 # Entropy research

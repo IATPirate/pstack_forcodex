@@ -1,6 +1,6 @@
 ---
 name: design-principles
-description: "Use for $design-principles or $design-principles to derive durable project decision rules from real tradeoffs, or to revisit an existing principle."
+description: "Use for /design-principles or $design-principles to derive durable project decision rules from real tradeoffs, or to revisit an existing principle."
 ---
 
 # Design principles
