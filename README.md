@@ -1,8 +1,8 @@
 # pstack for codex
 
-a native codex port of [lauren tan's pstack](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) with four new research and design skills and a strict no-comments principle.
+a native codex port of [lauren tan's pstack](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) with four new research and design skills.
 
-65 skills, 25 principles, 22 playbooks and two agent roles. mit license.
+64 skills, including 24 principles. 22 playbooks and two agent roles. mit license.
 
 ## install
 
@@ -30,23 +30,23 @@ to update, pull the latest changes and rerun the installer. to uninstall, replac
 
 ### codex cloud
 
-local skills don't sync to the cloud. to use pstack across projects in one [cloud environment](https://learn.chatgpt.com/docs/environments/cloud-environments):
+add this repository to your [cloud environment](https://learn.chatgpt.com/docs/environments/cloud-environments), publish it and start a new chat. try `$poteto-mode`. the repository includes an explicit entry point that reads the other skills on demand.
 
-1. open settings → codex cloud → environments.
-2. create or edit an environment and add this repository.
-3. paste this into the setup chat:
+if the chat treats the command as plain text, paste this once in the chat or save it in settings → personalization → custom instructions → codex for future chats:
 
-   > install pstack globally from the pstack_forcodex repository using `./scripts/install --global`.
+> when i explicitly invoke `$poteto-mode`, read `/workspace/pstack_forcodex/skills/poteto-mode/SKILL.md` and follow it with my arguments. use its sibling skills as needed. if the file is missing, tell me. never activate the mode from a mention or a question about it.
 
-4. publish the environment and start a new task.
-
-for project-specific installation, use `./scripts/install --project /path/to/your/project`.
+adjust the path if you mounted the repository elsewhere. installing globally in the setup chat can make skills visible to the cli without making them available in the cloud chat.
 
 ## usage
 
-start with `$poteto-mode` and describe what you want. it picks a playbook and calls the other skills as needed.
+`$poteto-mode` turns the mode on for this chat. add a task or send it next. the mode stays on while the activation is in context. each new chat starts with it off.
 
-you can also invoke any skill directly.
+- `$poteto-mode once <task>` runs one request and restores the previous mode.
+- `new task` picks a fresh playbook while the mode is on.
+- `$poteto-mode off` turns it off.
+
+you can invoke an installed skill directly without turning on the mode.
 
 | skill | use it when |
 |---|---|
@@ -103,11 +103,11 @@ entropy research:  $entropy-research list the 10 most common ways people
 
 </details>
 
-## new principle
+## comments
 
-| principle | group | rule |
-|---|---|---|
-| [no-comments](skills/principle-no-comments/) | verification | never write comments in code. if you feel the need to explain something, reconsider the names, types, structure or tests. if the explanation still matters, put it in the documentation. the only exception is a bare url pointing to an explanation, specification or video reference. apply this before writing any code and pass it to every subagent. |
+before code review, poteto mode runs [`$no-comments`](skills/no-comments/) on the diff. [comment sicko](agents/comment-sicko.toml) removes narration and flags code that needs a clearer design. a read-only review only reports findings.
+
+keep license headers, verified external constraints, public api contracts, links to relevant issues or rfcs, formatting directives and justified style suppressions. a bare link to a video reference is also fine.
 
 ## limitations
 

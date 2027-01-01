@@ -16,11 +16,17 @@ skills = sorted(Path("skills").glob("*/SKILL.md"))
 names = {p.parent.name for p in skills}
 if not __debug__:
     sys.exit("Run validation without Python optimization.")
-assert len(names) == 65 and sum(name.startswith("principle-") for name in names) == 25
+assert len(names) == 64 and sum(name.startswith("principle-") for name in names) == 24
 assert len(list(Path("skills/poteto-mode/playbooks").glob("*.md"))) == 22
 assert len(list(Path("automations/benny/skills").glob("*/SKILL.md"))) == 3
 assert {"design-principles", "project-goals", "empirical-research", "entropy-research"} <= names
-for path in skills:
+entry = Path(".agents/skills/poteto-mode/SKILL.md")
+target = re.search(r"\[poteto-mode\]\(([^)]+)\)", entry.read_text()).group(1)
+assert (entry.parent / target).resolve() == root / "skills/poteto-mode/SKILL.md"
+for path in [entry, *skills]:
+    policy = path.parent / "agents/openai.yaml"
+    if path.parent.name != "setup-pstack":
+        assert "allow_implicit_invocation: false" in policy.read_text(), path
     data = path.read_text()
     assert data.startswith("---\nname: " + path.parent.name + "\ndescription: ") and "\n---\n" in data, path
 for path in Path("skills").rglob("*.md"):
@@ -47,6 +53,7 @@ for ref in re.findall(r"\]\(([^)#]+)\)", Path("README.md").read_text()):
 run(sys.executable, "scripts/chatgpt.py")
 with zipfile.ZipFile("dist/pstack-chatgpt.zip") as archive:
     assert archive.testzip() is None
+    assert b"$poteto-mode once" in archive.read("pstack/SKILL.md")
     assert [n for n in archive.namelist() if n.endswith("/SKILL.md")] == ["pstack/SKILL.md"]
     assert {Path(n).parent.name for n in archive.namelist() if n.endswith("/GUIDE.md")} == names
     assert b"verify-<app>/SKILL.md" in archive.read("pstack/references/skills/create-verification-skill/GUIDE.md")
@@ -76,9 +83,9 @@ if shutil.which("codex"):
                 data = response["result"]["data"][0]
                 assert not data["errors"], data["errors"]
                 assert {s["name"] for s in data["skills"] if s["enabled"] and s["scope"] == "repo"} == names
-                print("Codex registered 65 skills.")
+                print("Codex registered 64 skills.")
             finally:
                 proc.terminate()
 else:
     print("Codex unavailable. Registration not tested.")
-print("Validated 65 skills, 25 principles, 22 playbooks, 2 roles, 3 Benny instructions and the ChatGPT archive.")
+print("Validated 64 skills, 24 principles, 22 playbooks, 2 roles, 3 Benny instructions and the ChatGPT archive.")

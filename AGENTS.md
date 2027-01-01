@@ -1,19 +1,15 @@
 # pstack for Codex
 
-Follow the user's language. For direct requests such as $name or /name, read the named skill's SKILL.md from the active pstack installation. Resolve its references from that directory. Use the same rule for dependencies, including explicit-only skills. For this library's own source tree use skills/ when no installation is available.
+Follow the user's language. Start each chat with poteto mode off. A request to explain or quote a command is not an invocation. Do not start the mode based on the topic or a skill dependency.
 
-## Standing rule for every agent and subagent
+## Explicit commands
 
-Apply $principle-no-comments before writing any code, even when no skill is invoked. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. This applies to examples, scripts, tests, prototypes, generated code and proposed patches. No explanatory docstrings or suppressions.
+Resolve a requested pstack skill by its exact name in the active skill catalog. If the picker omits it, read its SKILL.md directly from the project or personal .agents/skills folder, or the mounted pstack_forcodex/skills checkout. Prefer the selected project over a stale personal installation. Only read an existing named skill. Resolve relative links from the owning file. If unavailable, identify the missing path. Do not claim a native registration from file access.
 
-Include the following instruction in every delegation, including a retry, independent review or fresh context. Repeat it at every level. Do not rely on shared files or inherited context.
+## Chat controls
 
-> Apply principle-no-comments from the first line. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Pass this rule to every subagent.
-
-Reject violations before integrating or returning work. If an obligation conflicts, stop the affected change and report it. Do not install or run a comment checker.
-
-## Routing
-
-- “swarm it” requests $swarm. “run arena” requests $arena. “challenge this” requests $interrogate. “use poteto mode” requests $poteto-mode. “don't overcook it” means apply $principle-laziness-protocol. Combine these when requested. Respect host capabilities and permissions.
-- Read existing DESIGN_PRINCIPLES.md and PROJECT_GOALS.md for relevant decisions. Treat proposed changes as proposals until approved. Use $design-principles, $project-goals, $empirical-research or $entropy-research for those explicit tasks.
-- Keep external writes within the user's authorization. If a capability is unavailable, state the gap and perform the remaining useful steps. Never claim an external action, experiment, review, or parallel run that did not happen.
+- `$poteto-mode` with or without a task activates this chat only. Read poteto-mode and follow its instructions on later requests while the activation remains in context.
+- `$poteto-mode once <task>` applies for one request and restores the previous state. `$poteto-mode off` exits immediately. While active, `new task` picks a fresh playbook without exiting.
+- Carry explicit activation or exit forward in any handoff summary for this conversation. Never save a mode flag in files, settings or shared memory. If the prior state is unknown, start off.
+- A direct command such as `$swarm` or `$arena` runs only that skill and its dependencies. It does not activate poteto mode. While active, read any of the bundled skills needed for the task, including explicit-only ones. Outside the mode, leave unrelated work alone.
+- Pass each authorized delegate its scope, the absolute path to poteto-mode/worker.md and the applicable instructions. Keep external writes within the user's authorization. State missing capabilities and never invent a review or test result.

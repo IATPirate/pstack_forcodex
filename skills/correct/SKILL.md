@@ -22,7 +22,7 @@ First, read recent commits, reverts, review comments, agent instruction files, a
 
 ## Fix and prove
 
-Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Record any approved exceptions outside source code with reasons and expiry dates. No inline waivers.
+Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Record approved exceptions with a reason and expiry date. Follow the no-comments review rules for any inline waiver.
 
 ## Keep the rule table
 

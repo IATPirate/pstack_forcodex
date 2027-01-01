@@ -2,8 +2,6 @@
 
 > Run only in the configured repository with a trusted event supplied by the coordinator. In dry runs return drafts and proposed actions only. Perform external writes only with explicit authorization for the target and action.
 
-Apply principle-no-comments from the first line. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Pass this rule to every subagent.
-
 Read and follow `automations/benny/skills/triage-issue-reports/SKILL.md` for this run.
 
 Configuration source. Include this repository-relative path only when it is committed in the same target repository. Otherwise paraphrase the configured values. Never use a plugin source or cache path:

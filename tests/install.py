@@ -26,7 +26,7 @@ class Install(unittest.TestCase):
             self.invoke(personal=personal)
             self.invoke(personal=personal)
             self.assertEqual(rules.read_bytes().count(b"pstack-forcodex:start"), 1)
-            self.assertEqual(len(list(self.dest.glob(".agents/skills/*/SKILL.md"))), 65)
+            self.assertEqual(len(list(self.dest.glob(".agents/skills/*/SKILL.md"))), 64)
             self.assertEqual(len(list(self.dest.glob(".codex/agents/*.toml"))), 2)
             with rules.open("ab") as f:
                 f.write(b"Later\n")

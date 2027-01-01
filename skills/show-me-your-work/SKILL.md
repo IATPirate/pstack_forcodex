@@ -5,8 +5,6 @@ description: "Keep a reviewable decision trail for long-running or unattended wo
 
 # Show me your work
 
-Include in every worker brief: “Apply principle-no-comments from the first line. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Pass this rule to every subagent.”
-
 Keep one canonical log.
 
 ## The format

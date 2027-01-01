@@ -7,7 +7,7 @@ description: Guides users through pstack setup, $poteto-mode, and picking the sk
 
 Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
 
-For an actual task, read [poteto-mode](../poteto-mode/SKILL.md) and follow it. For help, inspect the linked local files, installed roles and current project instructions before recommending a command. Give only the relevant part of this guide.
+Answering help never activates the mode. For an explicit task invocation, use the requested skill. For help, inspect the linked local files, installed roles and current project instructions before recommending a command. Give only the relevant part of this guide.
 
 ## Get set up
 
@@ -15,7 +15,14 @@ Confirm pstack is installed in .agents/skills at the project or home level. Miss
 
 ## Start a task
 
-Use an explicit `$poteto-mode` and state the desired outcome and how to verify it. Ask directly for subagents when needed. Name the skill again for new tasks instead of assuming persistence. See [prompting](references/prompting.md) and [examples](references/recipes.md). In ChatGPT, use the installed skill picker or name the skill in a message. Absent tools or roles limit execution.
+Invoke `$poteto-mode` to enable it for this chat while the instruction remains in context. Include the goal and a check for success, or give the task in the next message.
+
+- `$poteto-mode once <task>` runs the mode for this request only and restores the previous setting.
+- `new task <goal>` selects another playbook while keeping an active mode.
+- `$poteto-mode off` exits immediately.
+- `$reframe <idea>` and other direct skills work even when the mode is off. They load their own dependencies on demand.
+
+A fresh chat starts with the mode off. If activation has fallen out of context, invoke it again. Ask directly for subagents when needed. See [prompting](references/prompting.md) and [examples](references/recipes.md). In ChatGPT, use the installed skill picker or name the skill in a message. Absent tools or roles limit execution.
 
 ## Pick a skill
 
@@ -40,7 +47,7 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Have independent agents review a diff and try to break it | [`$interrogate`](../interrogate/SKILL.md) |
 | Fix a bug test-first when a cheap local test exists | [`$tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`$typescript-best-practices`](../typescript-best-practices/SKILL.md) |
-| Audit a diff for violations of the standing rule or request a cleanup | [`$no-comments`](../no-comments/SKILL.md) |
+| Review comments on a scoped diff before code review, preserving justified exceptions | [`$no-comments`](../no-comments/SKILL.md) |
 | Clean AI tells out of prose | [`$unslop`](../unslop/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`$technical-writing`](../technical-writing/SKILL.md) |
 | Hear the last reply again in plain words | [`$bro`](../bro/SKILL.md) |
@@ -62,7 +69,6 @@ The default answer is `$poteto-mode`, which runs most of the others when its ste
 | Define project and subsystem success criteria | [$project-goals](../project-goals/SKILL.md) |
 | Test a proposal empirically | [$empirical-research](../empirical-research/SKILL.md) |
 | Explore five prototypes beyond ten default approaches | [$entropy-research](../entropy-research/SKILL.md) |
-| Ban all code comments except bare reference URLs | [$principle-no-comments](../principle-no-comments/SKILL.md) |
 | Find their way around pstack | `$poteto-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.

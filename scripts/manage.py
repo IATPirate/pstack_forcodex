@@ -60,7 +60,7 @@ def manage(remove, target, personal):
         sys.exit("Installation scope mismatch.")
     old = state.get("files", {})
     new = {} if remove else {str(path): src for path, src in sources()}
-    if not remove and (sum(k.endswith("/SKILL.md") for k in new) != 65 or sum(k.startswith(".codex/agents/") for k in new) != 2):
+    if not remove and (sum(k.endswith("/SKILL.md") for k in new) != 64 or sum(k.startswith(".codex/agents/") for k in new) != 2):
         sys.exit("Incomplete library. Refusing to install.")
     for key in old.keys() | new.keys():
         rel = Path(key)

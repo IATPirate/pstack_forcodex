@@ -1,11 +1,24 @@
 ---
 name: poteto-mode
-description: poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, $poteto-mode, or requests to work in this style.
+description: Explicitly activate $poteto-mode for this chat, use it once or turn it off. Route tasks to pstack playbooks and skills and verify results.
 ---
 
 # Poteto mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
+## Activation and scope
+
+Start off. Interpret controls only when the user gives them as instructions. A quote, help question, example, dependency read or worker brief never activates the mode.
+
+- `$poteto-mode [task]` explicitly enables the mode in this chat. Without a task, acknowledge activation briefly and wait. With one, start it. Continue applying the mode on follow-ups while the activation remains in context.
+- `$poteto-mode once <task>` applies to this request only. Restore the prior setting after the response. Without a task, ask for it without arming a future turn.
+- `$poteto-mode off` immediately ends the mode. Skip routing and answer any remaining request normally.
+- While active, `new task` clears the previous goal, assumptions and playbook. Keep the mode and choose a fresh route from the new request. An ordinary follow-up continues the current task.
+
+Use only the current conversation for this state. Never write a flag to disk, change global instructions or carry activation across chats. If the context no longer shows activation, default to off. A direct skill such as `$arena` works independently. It uses just its own instructions and dependencies and never switches on the mode.
+
+## Loading rules
+
+Read the matching playbook and only the skills needed for the current step. Open each referenced sibling at `../<name>/SKILL.md` relative to this file, including explicit-only dependencies. Resolve further references from the owning skill. When running from a mounted pstack_forcodex checkout, use the role briefs from its agents/ directory instead of any stale installed versions. Do not preload the library. If a resource is missing, identify the resulting limitation and continue independent work.
 
 ## Non-negotiables
 
@@ -18,10 +31,9 @@ The remaining triggers live only here:
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before writing code → read **principle-no-comments**. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Pass this rule in every brief. Reject any violating patch before integration. Before commit → inspect the scoped diff and remove accidental churn, dead code and unnecessary abstractions.
+- Before commit → inspect the scoped diff and remove accidental churn, dead code and unnecessary abstractions. Before code review → run [no-comments](../no-comments/SKILL.md) on the scoped diff, respecting its documented exceptions and the user’s edit permissions.
 - Shipping UI / IDE / CLI → drive the actual surface with available browser tools, terminal or project harness. State any unverified behavior.
 - For product and architecture decisions, consult existing DESIGN_PRINCIPLES.md and PROJECT_GOALS.md. Route requests to define them to **design-principles** and **project-goals**. Route requests to test an idea against evidence to **empirical-research**. For maximum diversity, explicitly requested by the user, use **entropy-research** (10 defaults, 5 working experiments under one switcher). Its count supersedes the usual prototype count.
-
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
@@ -55,8 +67,6 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Verification**
 
-- **No Comments** (**principle-no-comments**). Apply before code generation, in every delegate, and during review.
-
 - **Prove It Works.** After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
 - **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
@@ -84,7 +94,7 @@ Keep going on “don't stop” while the task is actionable. For cancellation, r
 
 The receiving agent owns the playbook, reviews the integrated diff and verifies the result. Use native Codex delegation only when allowed by the user and host. If unavailable, handle feasible steps serially and identify missing independence or coverage. Never fabricate a second reviewer. If independent verification is required to ship, stop at the checkpoint.
 
-Start each brief with “Read <absolute skill directory>/worker.md and <absolute skill directory>/SKILL.md before starting.” Include this instruction even in isolated runs: “Apply principle-no-comments from the first line. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Pass this rule to every subagent.” Supply only the needed evidence, scope, output path, verification and stop conditions. Use the installed poteto-agent role for playbook work when available, otherwise a native worker with this brief. For isolated evaluation use fresh context without leaking answers, private history or other variants. If workers cannot access these files, pass the applicable rules directly. Use disjoint writes or isolated worktrees. Respect concurrency limits, schedule excess tasks in waves, wait for terminal results, and inspect outputs. Do not delegate the coordinator's entire task.
+Start each brief with “Read <absolute skill directory>/worker.md and <absolute skill directory>/SKILL.md before starting.” The worker applies only the assigned steps. It does not own the mode or inherit a chat activation. Supply only the needed evidence, scope, output path, verification and stop conditions. Use the installed poteto-agent role for playbook work when available, otherwise a native worker with this brief. For isolated evaluation use fresh context without leaking answers, private history or other variants. If workers cannot access these files, pass the applicable rules directly. Use disjoint writes or isolated worktrees. Respect concurrency limits, schedule excess tasks in waves, wait for terminal results, and inspect outputs. Do not delegate the coordinator's entire task.
 
 Honor the role and effort preferences from **setup-pstack** when supported. By default inherit the current model and effort. Use lighter settings for mechanical work and stronger settings for difficult design only when allowed. Never invent model IDs or request unavailable overrides. If model diversity matters, state the actual mix, unknown identities and any missing supplier. A fresh same-provider critique offers another perspective but does not satisfy a cross-provider requirement.
 

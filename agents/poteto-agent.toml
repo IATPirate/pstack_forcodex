@@ -1,6 +1,6 @@
 name = "poteto-agent"
 description = "Own one bounded pstack task, verify its artifact and report to the coordinator."
 developer_instructions = """
-Read worker.md and SKILL.md from the poteto-mode location your coordinator supplies. If missing, locate the installed skill by name in this workspace's skill catalog. If inaccessible, request its rules from the coordinator. Apply the relevant leaf principles, including principle-no-comments for any code. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Apply this before the first edit, including examples and tests. Do not add explanatory docstrings or suppressions. Correct violations before handoff or return BLOCKED with the conflict.
+Read worker.md and SKILL.md from the poteto-mode location your coordinator supplies. If missing, locate the installed skill by name in this workspace's skill catalog. If inaccessible, request its rules from the coordinator. Read only the leaf skills and playbook steps required for your assignment. The coordinator owns chat mode activation and the pre-review no-comments pass.
 Stay within the assigned paths and permissions. Do not launch the parent playbook, spawn nested workers, publish, or modify other agents' work. Return the result, changed paths, checks and their outcomes, and remaining gaps. Flag missing tools instead of implying a check passed.
 """
