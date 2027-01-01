@@ -30,13 +30,19 @@ to update, pull the latest changes and rerun the installer. to uninstall, replac
 
 ### codex cloud
 
-add this repository to your [cloud environment](https://learn.chatgpt.com/docs/environments/cloud-environments), publish it and start a new chat. try `$poteto-mode`. the repository includes an explicit entry point that reads the other skills on demand.
+1. open **settings → codex cloud → environments**.
+2. create a new environment or edit an existing one.
+3. add `IATPirate/pstack_forcodex` alongside your project repositories.
+4. send this message in the setup chat:
 
-if the chat treats the command as plain text, paste this once in the chat or save it in settings → personalization → custom instructions → codex for future chats:
+   > install pstack globally from the pstack_forcodex repository using `./scripts/install --global`.
 
-> when i explicitly invoke `$poteto-mode`, read `/workspace/pstack_forcodex/skills/poteto-mode/SKILL.md` and follow it with my arguments. use its sibling skills as needed. if the file is missing, tell me. never activate the mode from a mention or a question about it.
+5. wait for the installation to finish and click **publish** or **republish**.
+6. start a new chat in that environment and type `$poteto-mode`.
 
-adjust the path if you mounted the repository elsewhere. installing globally in the setup chat can make skills visible to the cli without making them available in the cloud chat.
+pstack is available across all projects in that environment.
+
+to update, ask the setup chat to pull the latest changes from pstack_forcodex, rerun the installer and republish the environment.
 
 ## usage
 
