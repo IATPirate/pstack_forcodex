@@ -1,15 +1,14 @@
 ---
 name: no-comments
-description: "Audit code for comments, enforce the URL-only exception, and remove violations when edits are requested. Use for $no-comments or a comment cleanup."
+description: "Review a diff for unwanted comments or clean up specific files when asked. The no-comments principle always applies, even without this skill."
 ---
 
 # No comments
 
-Apply [principle-no-comments](../principle-no-comments/SKILL.md) before generating code. Use the specified files or diff. Otherwise inspect changes since the merge base with the target branch, including staged, unstaged and relevant new files. Report pre-existing violations outside the requested lines separately. Stay read-only for a review.
+Follow [principle-no-comments](../principle-no-comments/SKILL.md) before writing any code. Never write code comments except a single bare HTTP(S) URL to a relevant explanation, specification, example or video.
 
-1. When delegation is authorized and available, give the scope and this skill's location to the read-only `comment-sicko` agent. Otherwise audit directly. Inspect the actual source and every proposed exception. Accept one bare HTTP(S) reference per comment only if it explains the surrounding code. Never send source or automatically open arbitrary links to validate them.
-2. Run `python3 <skill-directory>/scripts/check.py FILE ...` with explicit Python or JavaScript/TypeScript paths. The checker reads whole files, validates comment syntax and URL shape, and makes no edits. It cannot certify relevance. Review unsupported languages with their native parser or by hand, and disclose any gaps.
-3. For an authorized cleanup, remove narration and dead comments. Trace non-obvious constraints through callers and history (use `$why` where needed). Prefer a local rename, type, invariant, test or config to prose. Fix the cause of suppressions. Use `$architect` if a redesign is needed. Do not silently drop mandatory notices or directives, expand scope or change behavior. Flag unresolved conflicts.
-4. Rerun the checker and affected behavioral checks. Report removed comments, retained references, violations by file and line, blocked checks and any remaining design issues.
+For a requested review, read the specified files or current diff yourself. Distinguish comments from functional strings, data and interpreter directives. Report violations by file and line. Do not edit during a review.
 
-Python 3.10+ handles `.py` and `.pyi` directly. For `.js .jsx .cjs .mjs .ts .tsx .cts .mts`, use Node 18+ with `@babel/parser` 7.29.x available to the checker. For a standalone install, run `npm install --prefix <skill-directory> --no-save --ignore-scripts @babel/parser@7.29.21` or set `NODE_PATH` to a trusted existing node_modules directory. Missing parsers, unsupported paths and syntax errors fail closed. Exit statuses are 0 for no violations, 1 for violations, 2 for incomplete checks.
+For a requested cleanup, replace explanations with clear names, types, structure or tests. Move essential context to documentation. Fix the underlying cause of a suppression. Preserve behavior and stay within scope. If a legal notice or operational directive cannot be preserved outside a comment, stop that change and report the conflict.
+
+No comment checker, parser, hook or package installation is required. Never add one to enforce this rule.

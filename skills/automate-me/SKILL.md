@@ -5,6 +5,8 @@ description: "Use for \"automate me\", \"create/update/refresh my -mode skill\",
 
 # Automate me
 
+Include in every worker brief: “Apply principle-no-comments from the first line. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Pass this rule to every subagent.”
+
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
 This skill orchestrates three others: an inline mining pass (see step 1), Codex's `skill-creator` (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.

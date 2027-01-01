@@ -23,6 +23,17 @@ def sources():
             yield Path(dst) / path.relative_to(source / src), path
 
 
+def dependency_residue(folder):
+    for entry in folder.iterdir():
+        if entry.is_symlink() or not entry.is_dir():
+            return False
+        if entry.name == "node_modules":
+            continue
+        if entry.name != "scripts" or folder.name != "poteto-mode" or not dependency_residue(entry):
+            return False
+    return True
+
+
 def manage(remove, target, personal):
     root = Path.home() if personal else Path(target).resolve(strict=True)
     if root == source:
@@ -62,7 +73,7 @@ def manage(remove, target, personal):
     if not remove:
         for folder in (source / "skills").iterdir():
             dst = root / ".agents/skills" / folder.name
-            if dst.exists() and str(dst.relative_to(root) / "SKILL.md") not in old and any(f.name != "node_modules" for f in dst.iterdir()):
+            if dst.exists() and str(dst.relative_to(root) / "SKILL.md") not in old and not dependency_residue(dst):
                 sys.exit(f"Existing skill directory: {dst}")
 
     before = rules.read_bytes() if rules.exists() else b""

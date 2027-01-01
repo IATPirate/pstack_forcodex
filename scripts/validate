@@ -14,6 +14,8 @@ root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 skills = sorted(Path("skills").glob("*/SKILL.md"))
 names = {p.parent.name for p in skills}
+if not __debug__:
+    sys.exit("Run validation without Python optimization.")
 assert len(names) == 65 and sum(name.startswith("principle-") for name in names) == 25
 assert len(list(Path("skills/poteto-mode/playbooks").glob("*.md"))) == 22
 assert len(list(Path("automations/benny/skills").glob("*/SKILL.md"))) == 3
@@ -38,6 +40,10 @@ def run(*args, **opts):
     subprocess.run(args, check=True, **opts)
 
 
+for ref in re.findall(r"\]\(([^)#]+)\)", Path("README.md").read_text()):
+    if "://" not in ref:
+        assert Path(ref).exists(), ref
+
 run(sys.executable, "scripts/chatgpt.py")
 with zipfile.ZipFile("dist/pstack-chatgpt.zip") as archive:
     assert archive.testzip() is None
@@ -46,9 +52,6 @@ with zipfile.ZipFile("dist/pstack-chatgpt.zip") as archive:
     assert b"verify-<app>/SKILL.md" in archive.read("pstack/references/skills/create-verification-skill/GUIDE.md")
     assert b"../arena/GUIDE.md" in archive.read("pstack/references/skills/poteto-help/GUIDE.md")
 run(sys.executable, "tests/install.py")
-run(sys.executable, "tests/comments.py")
-paths = [p for d in ["scripts", "tests", "skills"] for p in Path(d).rglob("*") if p.suffix in {".py", ".pyi", ".js", ".jsx", ".ts", ".tsx", ".cjs", ".mjs", ".mts", ".cts"} and "node_modules" not in p.parts]
-run(sys.executable, "skills/no-comments/scripts/check.py", *paths)
 run("node", "--test", *sorted(Path("skills/statechart/scripts/test").glob("*.test.ts")))
 if shutil.which("codex"):
     with tempfile.TemporaryDirectory() as tmp:

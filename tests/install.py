@@ -51,12 +51,19 @@ class Install(unittest.TestCase):
 
     def test_dependencies(self):
         self.invoke()
-        dep = self.dest / ".agents/skills/no-comments/node_modules/keep"
+        dep = self.dest / ".agents/skills/poteto-mode/scripts/node_modules/keep"
         dep.parent.mkdir()
         dep.write_text("kept")
         self.invoke("uninstall")
         self.invoke()
         self.assertEqual(dep.read_text(), "kept")
+
+    def test_unmanaged_scripts(self):
+        path = self.dest / ".agents/skills/poteto-mode/scripts/custom"
+        path.parent.mkdir(parents=True)
+        path.write_text("custom")
+        self.invoke(ok=False)
+        self.assertEqual(path.read_text(), "custom")
 
     def test_symlink(self):
         (self.dest / ".codex").symlink_to(root)

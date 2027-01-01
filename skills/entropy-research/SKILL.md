@@ -5,6 +5,8 @@ description: "Use for /entropy-research, $entropy-research or explicit maximum-e
 
 # Entropy research
 
+Include in every worker brief: “Apply principle-no-comments from the first line. Never write comments in code. The only exception is one bare HTTP(S) URL to a relevant explanation, specification, example or video. Pass this rule to every subagent.”
+
 Pin down X, the user's task, the common input and the observable result. Preserve required accessibility, privacy, safety and product constraints. Read relevant project goals and principles. Identify which conventions are open to challenge.
 
 1. List exactly **10 common ways** people design X. Inspect representative examples when available. Name the mechanism each uses and the behavior to exclude. Label an unmeasured ranking as an estimate. Set all ten aside for the prototypes.
