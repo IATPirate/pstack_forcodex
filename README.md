@@ -32,15 +32,15 @@ to update, pull the latest changes and rerun the installer. to uninstall, replac
 
 local skills don't sync to the cloud. to use pstack across projects in one [cloud environment](https://learn.chatgpt.com/docs/environments/cloud-environments):
 
-1. open settings → codex cloud → environments. create an environment or edit an existing one.
-2. add this repository alongside your project. your connected github account needs read access.
+1. open settings → codex cloud → environments.
+2. create or edit an environment and add this repository.
 3. paste this into the setup chat:
 
-   > find the pstack_forcodex checkout, run `./scripts/install --global` from its root and confirm that all 65 skills and both agent roles were installed.
+   > install pstack globally from the pstack_forcodex repository using `./scripts/install --global`.
 
-4. publish or republish the environment. start a new task in it and run `$setup-pstack`.
+4. publish the environment and start a new task.
 
-for a whole team, run `./scripts/install --project /path/to/your/project` locally instead. review and commit the installed skills, agent roles, manifest and project instructions in the target project. include a copy of the mit license. cloud tasks that check out that revision get the skills without separate environment setup.
+for project-specific installation, use `./scripts/install --project /path/to/your/project`.
 
 ## usage
 
