@@ -2,6 +2,8 @@
 
 a native codex port of [lauren tan's pstack](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack) with four new research and design skills.
 
+works with codex desktop, codex cli, codex cloud and vs code with codex.
+
 64 skills, including 24 principles. 22 playbooks and two agent roles. mit license.
 
 ## install
